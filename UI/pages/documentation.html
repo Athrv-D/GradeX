@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation</title>
+    <link rel="stylesheet" href="{{url_for('static', path='style.css')}}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com"> -->
+<!-- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back_ios,arrow_forward_ios,dark_mode,light_mode">
+</head>
+
+
+<body>
+    <header  id="navbar" class="navbar">
+
+        <img data-tooltip="GradeX" src="{{url_for('static', path='icons/GRADEX__1_-removebg-preview (2).png')}}" class="logo" alt="">
+        <h4>GradeX</h4>
+        <div class="nav-right">
+            {% if user%}
+              <a href="{{request.url_for('dashboard')}}">Dashboard</a>
+
+            {%endif%}
+            <a href="{{request.url_for('home')}}">Home</a>
+
+            <a href="{{request.url_for('documentation')}}">Documentation</a>
+                       <span id="darkbtn" class="dark_show" data-tooltip="Switch to dark mode"   class="material-symbols-outlined">dark_mode</span>
+                       <span id="lightbtn" class="light_hide" title="Switch to light mode" class="material-symbols-outlined">light_mode</span>
+        </div>
+
+
+    </header>
+    <div class="docs">
+
+        <div class="docs-sidebar">
+            <li  class="scrollBtn" onclick="scrollSection('intro')">Introduction</li>
+            <li class="scrollBtn" onclick="scrollSection('How it work')">How it work</li>
+            <li class="scrollBtn" onclick="scrollSection('features')">Features</li>
+            <li class="scrollBtn" onclick="scrollSection('Output')">Output</li>
+            <li class="scrollBtn" onclick="scrollSection('caution')">Important!</li>
+        </div>
+        <div class="docs-content">
+            <section class="section" id="intro">
+
+
+                <p><strong>GradeX</strong> is an <strong>AI-powered system</strong> desgined to <strong>evaluate student answer sheets automatically for exams and tests</strong>.
+                It analyzes answers based on meaning, correctness, and depth instead of just matching keywords.</p>
+                <img src="{{ url_for('static', path='GRADEX__1_-removebg-preview.png')}}" alt="">
+                <em>Evaluate sheets in minutes, achieve accurate scoring, increase productivity.</em>
+           
+                <p>By automating the process of checking answer sheets,<strong> GradeX </strong>helps <strong>save significant time and effort
+                   </strong> for teachers and institutions. It reduces manual workload and
+                    makes the overall process more efficient and productive.</p>
+               <p> It is built to
+                   <strong> simulate real human teacher behavior</strong> during evaluation, ensuring that marks are not given only on
+                    the basis of correctness, but by considering all necessary aspects such as depth of understanding,
+                    conceptual clarity, similarity with the model answers, and detection of misleading and irrelevant
+                    responses.</p>
+                <p>The system uses a model sheet as the <strong>primary source</strong> of truth for evaluation. </p><p> All student answers
+                    are compared against the model answers to ensure fair and consistent marking. Therefore, providing <strong>a clear
+                    and well-structured model sheet</strong> leads to more accurate results.</p>
+
+            </section>
+            <section id="How it work" class="section">
+                <h2>How it works</h2>
+                <ol>
+                    <li> <b>Inputs: All inputs must be in Word document format (.docx) </b>
+                        
+                        <ul>
+                            <li><b> a) Model sheet </b> - provide a model sheet containing all questions and answers.
+                                Evaluation is performed using the model sheet as the reference source. </li>
+                            <p>Example:</p>
+                            <div class="docs-examples">
+                                <div id="Modelex1" class="Mdexample">
+                                    <p>Q.1 What is AI? </p>
+
+                                    <p>Ans1: Artificial Intelligence is a branch of computer science that enables
+                                        machines to simulate human intelligence, such as learning from data, reasoning,
+                                        problem-solving, and understanding language.
+                                    </p>
+                                    <p>Q.2 What is NLP?</p>
+                                    <p>Ans2: Natural Language Processing (NLP) helps computers understand, interpret and
+                                        produce human language. It studies language as data and develops a model that
+                                        can analyze linguistic structure, meaning and context in both written and spoken
+                                        communication.
+                                    </p>
+                                    <p>Q.3 Choose the correct option:
+                                    <p>a) What is full form of nlp? <br>
+                                        Ans: Natural language processing. </p>
+                                    <p>b) What is full form of AI?<br>
+                                       Ans: Artificial Intelligence.</p>
+                                    
+                                       <a href="{{url_for('static', path='example-sheet/model_paper.docx')}}">Download this docx</a>
+                                </div>
+                                <div id="Modelex2" class="Mdexample hidden">
+                                    <p> Q.1 What is Demand?</p>
+                                    <p>Ans1 : Demand is a need and desire of people.</p>
+                                    <p>Q.2 What is economy?</p>
+                                    <p>Ans2: Economic is a money of people.</p>
+                                       <a href="{{url_for('static',path='example-sheet/model_paper (1).docx')}}">Download this docx</a>
+
+                                </div>
+                                <div class="toggle-button">
+                                    <button id="Mdbackward"><span id="Mdbackward"
+                                            class="material-symbols-outlined">arrow_back_ios</span></button>
+                                    <button id="Mdforward"><span id="Mdforward"
+                                            class="material-symbols-outlined">arrow_forward_ios</span></button>
+
+                                   </div>
+
+
+
+                            </div>
+
+                            <li><b> b) Student sheet </b>- Provide the student sheet as it is , but keep the format like this:
+
+                    </li>
+                            
+                            <p>Example:</p>
+                                <div class="docs-examples">
+                                            <h5>*Note - Question No. or Ans No. Mismatching are done knowingly.</h5>
+
+                                    <div id = "Studentex1" class="Stexample">
+                                    
+                                    <p>Q.1 What is AI?</p>
+                                    <p>Ans2: Natural Language Processing (NLP) helps computer understand, interpret and
+                                        produce human language.
+                                    </p>
+                                    <p>Q.2 What is NLP? </p>
+
+                                    <p>Ans1: Artificial Intelligence is a branch of computer science that enables
+                                        machines to simulate human intelligence, such as learning from data, reasoning,
+                                        problem-solving, and understanding language.
+                                    </p>
+                                    <p>Q.3 Choose the correct option:
+                                        <p>a) What is full form of nlp? <br>
+                                            Ans: Natural learning pass </p>
+                                            <p>b) What is full form of AI?<br>
+                                                Ans: Artificial Intelligence.</p>
+                                                <a href="{{url_for('static',path='example-sheet/student_paperai.docx')}}">Download this docx</a>
+                                                
+                                            </div>
+                                            <div id = "Studentex2" class="Stexample hidden ">
+                                                <p>Q.2 What is Demand?</p>
+                                                <p>Ans1: Demand is a desire and want of people.
+                                                </p>
+                                                <p>Q.1 What is Economic? </p>
+
+                                                <p>Ans1: Economic is not a wealth of people.
+                                                </p>
+                                                
+                                                
+                                                <a href="{{url_for('static',path='example-sheet/student_paper1.docx')}}">Download this docx</a>
+                                            </div>
+                                <div class="toggle-button">
+                                    <button id="Stbackward"><span id="Stbackward"
+                                            class="material-symbols-outlined">arrow_back_ios</span></button>
+                                    <button id="Stforward"><span id="Stforward"
+                                            class="material-symbols-outlined">arrow_forward_ios</span></button>
+                            </div>
+                        </div>
+                        
+                        
+                            
+                        </ul>
+                        <li><b>Marks Input:</b> Input max-marks for each question </li>
+
+                </ol>
+
+
+
+
+            </section>
+
+            <section id="features" class="section ">
+
+                <h2>Core Features</h2>
+                <p>
+                <ul><b>
+                        <li>  AI Based Evaluation 
+                    </b> - GradeX uses a artificial intelligence and natural language processing to evaluate answers, which will automate the process, save unnecessary wastage of time, and give accurate marking. Evaluation results
+                     are processed further through multiple stages to mimic human teacher evaluation behavior.
+                    </li>
+                    <li>
+
+                        <b> Automatic Question Detection </b> - GradeX automatically extracts and identifies questions from uploaded sheets. If questions are out of order, mismatched, or missing, the system reorganizes them according to the model sheet before evaluation.
+                    </li>
+                    <li><strong>Any Type of Question & Answer </strong> - GradeX supports any type of question answer whether one-word, very short, short, definition-based, long, and essay-type questions, it automatically detects size of answer and mark them on the basis of model sheet answer words. </li>
+
+                    <li><b> Misleading Answer Detection</b> - GradeX indentifies answers that appear relevant but contain incorrect, misleading, contradictory, or unrelated information. This helps reduce false marking and improves evaluation accuracy. </li>
+
+                    <li> <b> Teacher-Style Evaluation </b> - GradeX is built to replicate the evaluation approach of an experienced teacher. Instead of relying solely on keyword matching, it analyzes answers based on conceptual understanding, relevance, depth, and overall quality. This allows the system to provide fair and reliable marks while reducing the chances of misleading answers receiving undeserved credit.</li>
+
+
+
+
+                </ul>
+                </p>
+
+
+            </section>
+
+
+            <section class="section" id="Output">
+
+                <h2><b>Output</b> </h2>
+                <ol>
+                    <ul>
+
+                        <p>Choose the model sheet and student sheet in <strong>docx format</strong>, then Click on <strong>Submit</strong>.</p>
+                                <img class="outputimg" src="{{url_for('static',path='output form/evaluationbtnimg.png')}}" alt="guidance">
+
+
+                    </ul>
+                    <ul>
+                        <img class="outputimg" src="{{url_for('static',path='output form/questioninput.png')}}" alt="">
+                        <p>Enter <strong>max marks</strong> for each question.</p>
+                        <div class="add-note"><p class="note-title"><img src="{{url_for('static',path='output form/note-icon.svg')}} alt="">Note</p><p><b>*</b> Max marks for sub questions can be calculated automatically on the basis of max marks of header question.</p></div> 
+                    </ul>
+                    <ul>
+                   
+                    <img class="outputimg" src="{{url_for('static',path='output form/frontimg.png')}}" alt="guidance">
+                     <p><strong>STUDENT SHEET ID:</strong>A unique ID is assigned to differentiate multiple student sheets.</p>
+                        
+                    <p><strong>SHEET CARD:</strong> It contains each question and answer of student sheet with awarded marks.</p>
+                    
+                    </ul>
+
+                    <ul>
+                        <img class="outputimg" src="{{url_for('static',path='output form/studentq1.png')}}" alt="">
+                        <p><strong>Flip:</strong> Click to view the model answer for the same question.</p> 
+                        <img  class="outputimg" src="{{url_for('static',path='output form/modelq1.png')}}" alt="">
+                        </ul>
+                        <ul>
+                            <img class="outputimg" src="{{url_for('static',path='output form/subpartq.png')}}" alt="">
+                            <div class="add-note"><p class="note-title"><img src="{{url_for('static',path='output form/note-icon.svg')}}" alt="">Note</p><p>Subpart Question will be shown in alphabetical order.</p></div> 
+                        </ul>
+                        <ul>
+                            <img class=outputimg src="{{url_for('static',path='output form/evaluationsummary.png')}}" alt="">
+                            <strong>Marks Awarded</strong> on each question,
+                            <strong>Maximum marks </strong>can be given to each question, and 
+                         <strong>Lost marks</strong> which are lost from each question.
+                        </ul>
+                </ol>
+
+            </section>
+            <section class="section" id="caution">
+
+                <h2><b>⚠ Important Notes</b> </h2>
+                <ol>
+                    <li><h3>Supported File Format</h3><p>only <b>.docx(Word)</b> files are supported. PDF and image cannot be evaluated directly.</p></li>
+                    <li><h3>Model Sheet Quality</h3><p>Evaluation quality depends heavily on the provided model sheet. A clear, complete, and accurate model sheet will produce more reliable results.</p> </li>
+                    <li><h3>Question & Answer Format</h3><p>For best performance, maintain a consistent question-and-answer structure in both the model sheet and student sheet.</p></li>
+                    <li><h3>Marks Depend on the Model Sheet</h3><p>All marks are awarded based on the content of the model sheet. Incomplete or incorrect model answers may affect evaluation accuracy.</p></li>
+
+
+                </ol>
+
+
+            </section>
+
+
+        </div>
+
+    </div>
+        
+    <div id = "tooltip" role="tooltip"></div>
+    <script src="{{url_for('static',path='script.js')}}"></script>
+
+    <script>
+       
+
+        {   
+            let j =1;
+            function showExample(w,e){
+                const example = document.querySelectorAll(".Stexample")
+                       const parent_div = e.currentTarget.closest(".docs-examples")
+ parent_div.scrollIntoView({
+     behavior:"smooth",
+    block:"start"
+ })
+                example.forEach(ex=>
+                    ex.classList.add("hidden")
+                   );
+                    
+                    document.getElementById(`Studentex${w}`).classList.remove("hidden")
+            }
+            const togglebtn_forward   = document.getElementById("Stforward").addEventListener("click",(e)=>{
+    
+                if(j<2){
+                    j++
+                    showExample(j,e)
+                }
+            })
+            const togglebtn_backward = document.getElementById("Stbackward").addEventListener("click",(e)=>{
+            
+                if(j>1){
+
+                    j--
+                    showExample(j,e)
+                }
+            })
+        }
+        {
+            let i  =1;
+          function  ModelshowExample(w,e){
+                         const parent_div = e.currentTarget.closest(".docs-examples")
+ parent_div.scrollIntoView({
+     behavior:"smooth",
+    block:"start"
+ })
+           const example  = document.querySelectorAll(".Mdexample")
+            example.forEach(ex=>
+            ex.classList.add("hidden"));
+
+            document.getElementById(`Modelex${w}`).classList.remove("hidden")
+        }
+
+        const togglebtn_forward = document.getElementById("Mdforward").addEventListener("click",(e)=>{
+            if(i<2){           i++
+            ModelshowExample(i,e)
+            }
+        })
+        const togglebtn_backward = document.getElementById("Mdbackward").addEventListener("click",(e)=>{
+            if(i>1){
+                i--
+                ModelshowExample(i,e)
+            }
+            
+        })
+
+    }
+
+    </script>
+      <footer class="footer">
+
+        <h3>GradeX </h3>
+        
+             <span>AI-powered answer evaluation system</span>
+        
+        <div class="footer-center">
+            <a href="{{request.url_for('dashboard')}}">Home</a>
+            <a class="scrollBtn" onclick="scrollSection('features')">Features</a>
+            <a href="{{request.url_for('documentation')}}">Docs</a>
+        </div>  
+        <br>
+        <div class="footer-copyright">
+        <p>© 2026 GradeX Built By Atharv Gupta</p>
+            <p> All rights reserved. </p>
+        </div>
+        
+
+    </footer>
+
+
+</body>
+
+</html>

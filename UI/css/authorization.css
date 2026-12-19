@@ -1,0 +1,102 @@
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+}
+:root{
+  --bg:rgb(202,225,240);
+  --text:#111;
+  --sidebar:lightblue;
+  --card:rgba(255,255,255,0.7);
+  --navbg:rgb(197, 225, 243);
+  --icon:black;
+  --examples:white;
+  --hover-card: rgb(212, 255, 255);
+  --para:rgba(255, 255, 255, 0.5);
+
+
+
+  
+}
+.dark_mode{
+  --bg:#0f172a;
+  --examples:#0a0e18;
+  --icon:white;
+  --card:rgba(255,255,255,0.5);
+  --sidebar:#0f172a;
+  --text:#e5e7eb;
+  --navbg:#0f172a;
+  --hover-card:#0a0e18;
+  --para:none;
+
+}
+
+
+.RegisterForum{
+    margin-top: 50px;
+    margin-bottom: 100px;
+    width: 550px;
+    /* height: 400px; */
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    /* align-items: center; */
+    padding:35px;
+
+    /* color:#1E293B; */
+
+
+    /* border:1px solid black; */
+    border-radius: 5px;
+    background-color:var(--card);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+
+}
+
+.RegisterForum input{
+    width:100%;
+    /* margin-bottom: 20px; */
+    font-size: 14px;
+    font-family:monospace;
+    /* width: 500px; */
+    padding:2px;
+    border: none;
+    border-bottom: 1px solid  #dedede;
+    border-left: 1px solid  #dedede;
+    
+    line-height: 1.3  ;
+}
+
+.RegisterForum h1{
+
+  align-self: flex-start;
+  max-height: 20px;
+  margin-bottom: 80px;
+}
+
+.RegisterForum .form-group{
+  display: flex;
+  margin-bottom: 20px;
+  flex-direction: column;
+  gap:5px;
+  /* overflow-wrap: break-word; */
+
+}
+.RegisterForum button{
+  margin-top: 30px;
+  cursor: pointer;
+  padding:2px;
+  border-radius: 2px;
+}
+
+#password-error{
+  color:red;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.g_id_signin{
+  margin-top: 20px;
+  border: none;
+}

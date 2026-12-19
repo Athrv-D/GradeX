@@ -1,0 +1,81 @@
+/* Dashboard Sessions UI */
+
+:where(.recent-sessions, .session-page){
+  width: fit-content;
+  border:1px solid white;
+  height: fit-content;
+  padding: 20px;
+  background: var(--card);
+}
+:is(.recent-sessions, .session-page) .session-header{
+  border-bottom: 1px solid #dedede;
+  display: flex;
+  flex-direction: column;
+  gap:20px;
+  padding:5px;
+}
+:is(.recent-sessions, .session-page) .session-header span{
+  margin-right: 30px;
+}
+:is(.recent-sessions, .session-page) .session-header a{
+  text-decoration: none;
+}
+:is(.recent-sessions, .session-page) .session-header a:hover{
+  color:blue;
+}
+
+
+:is(.recent-sessions, .session-page) .session-list{
+
+  display: grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:50px;
+  align-items: center;
+}
+:is(.recent-sessions, .session-page ) .session-list .session-card{
+  display: flex;
+  flex-direction: column;
+  border:1px solid #dedede;
+  padding:20px;
+  border-radius: 12px;
+  gap:20px;
+  background: rgba(255,255,255,0.7);
+  margin-top: 20px;
+  width:fit-content;
+  
+  /* margin: ; */
+}
+:is(.recent-sessions,.session-page) .session-list .session-card .session-meta span:first-child{
+  margin-right: 10px;
+  
+
+}
+
+:is(.recent-sessions, .session-page) .session-list .session-card .session-footer a{
+  text-decoration: none;
+
+
+
+}
+:is(.recent-sessions, .session-page) .session-list .session-card .session-card-header{
+  margin-bottom: 20px;
+}
+
+:is(.recent-sessions, .session-page) .session-list .session-card .session-footer{
+  display: flex;
+  gap:20px;
+}
+:is(.recent-sessions, .session-page) .session-list .session-card .session-footer span{
+  text-align: left;
+  font-size: 14px;
+  /* font-family:sans-serif; */
+} 
+
+.session-page{
+  width:96.8%;
+  
+}
+.session-page .session-header{
+  text-align: center;
+}
+

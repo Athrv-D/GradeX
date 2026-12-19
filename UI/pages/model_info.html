@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="widevicedth=-width, initial-scale=1.0" />
+    <title id="modeldetailtitle"></title>
+    <link rel="stylesheet" href="{{url_for('static',path='style.css')}}" />
+    <link rel="stylesheet" href="{{url_for('static',path='css/model.css')}}" />
+  </head>
+
+  <body data-session-id="{{session_id}}" data-model-id="{{model_id}}">
+       <div class="confirmationOverlay">
+          <div class="confirmationDiv">
+            <h2>This will permanently delete the session and its associated evaluation data.</h2>
+            <div>
+              <button id="confirmDeleteBtn">Delete</button>
+              <button id="confirmCancel">Cancel</button>
+  
+            </div>
+          </div>  
+        </div>
+    <main class="UI-content">
+      <div class="analytics-section" id="index-analytics">
+        <h2 title="Analytics">Model Analytics</h2>
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <!-- <img class="analytics-logo" src="{{url_for('static', path='icons/indeterminate_question_box_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" alt="" /> -->
+            <h3>ModelPaper Name</h3>
+            <span id="model-name">50</span>
+          </div>
+          <div class="analytics-card">
+            <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/robot_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+            <!-- /> -->
+
+            <h3>Model Created At</h3>
+            <span id="model-created-at">24</span>
+          </div>
+          <div class="analytics-card">
+            <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/question_exchange_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+            <!-- /> -->
+            <h3>Model ID</h3>
+            <span id="model-ID">104</span>
+          </div>
+          <div class="analytics-card">
+            <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/cognition_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+            <!-- /> -->
+            <h3>Total Student Evaluated</h3>
+            <span id="modelinfo-total-student">458</span>
+          </div>
+          <div class="analytics-card">
+            <!-- <img-->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/stack_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"/> -->
+            <h3>Highest Scoring Student</h3>
+            <span id="modelinfo-highest-scoring-student"
+              >Operating System 2 Sem</span
+            >
+          </div>
+          <div id="question-avg-score-card" class="analytics-card">
+            <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{ url_for('static', path='icons/checklist_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+            <!-- /> -->
+            <h3>Question-Wise-Average-Score</h3>
+            <span id="modelinfo-question-avg-score"></span>
+          </div>
+          <div class="analytics-card">
+            <!-- <img class="analytics-logo" src="" alt=""> -->
+            <h3>Overall</h3>
+            <span id="modelifno--">%</span>
+          </div>
+          <div class="analytics-card">
+            <!-- <img class="analytics-logo" src="" alt=""> -->
+            <h3>Total Question</h3>
+            <span id="modelinfo-total-question"></span>
+          </div>
+          <div class="analytics-card">
+            <!-- <img src=""  class="analytics-logo" alt=""> -->
+            <h3>Overall Performance</h3>
+            <span id="modelinfo-overall-performance"></span>
+          </div>
+        </div>
+      </div>
+      <section class="modelinfo-page">
+        <img
+          id="modelinfo-three-dot"
+          src="{{url_for('static',path='icons/more_vert_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"
+          alt=""
+        />
+        <div id="modelinfo-more">
+          <button href="">Rename</button>
+          <button id="more-deleteBtn" >Delete</button>
+
+          <button href="#">Refresh</button>
+        </div>
+        <div class="modelinfo-question-header">
+          <h2 id="modelinfo-name">Model Paper - Name</h2>
+          <p id="modelpaper-id">ID:</p>
+        </div>
+     
+
+
+        <div class="modelinfo-card">
+          <div class="modelinfo-meta">
+            <span>Q.1</span>
+            <h2>What is AI?</h2>
+            <span class="modelinfo-meta-marks">3marks</span>
+            <p>Artificial Intelligence.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="{{url_for('static',path='js/model.js')}}"></script>
+  </body>
+</html>

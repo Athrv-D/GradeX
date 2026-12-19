@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Model</title>
+    <link rel="stylesheet" href="{{url_for('static',path='style.css')}}">
+</head>
+<body>
+        <header class="navbar">
+      <img
+        data-tooltip="GradeX"
+        aria-label="Grade"
+        src="{{url_for('static', path='icons/GRADEX__1_-removebg-preview (2).png')}}"
+        class="logo"
+        alt=""
+      />
+      <div class="tooltip">
+        <h4>GradeX</h4>
+      </div>
+      <div class="nav-right">
+        <a href="{{request.url_for('dashboard')}}">Home</a>
+        <a href="{{request.url_for('documentation')}}">Docs</a>
+        <span
+          id="darkbtn"
+          class="material-symbols-outlined dark_show"
+          data-tooltip="Switch to dark mode"
+          >dark_mode</span
+        >
+        <span
+          id="lightbtn"
+          class="material-symbols-outlined light_hide"
+          title="Switch to light mode"
+          >light_mode</span
+        >
+      </div>
+    </header>
+
+    <main class="UI-content">
+    <div>
+        <h2>Model Paper - Name</h2>
+        <span>Model Id:40</span>
+        <div>
+            <span>Avg:90%</span>
+        </div>
+    </div>
+    </main>
+
+
+    
+</body>
+</html>

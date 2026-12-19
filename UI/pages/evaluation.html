@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EVALUATED</title>
+    <link rel="stylesheet" href="{{url_for('static',path='style.css')}}" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back_ios,arrow_forward_ios,dark_mode,light_mode"
+    />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <img
+        data-tooltip="GradeX"
+        src="{{url_for('static',path='icons/GRADEX__1_-removebg-preview (2).png')}}"
+        class="logo"
+      />
+      <h4>GradeX</h4>
+      <div class="nav-right">
+        <a href="{{request.url_for('dashboard')}}">Home</a>
+        <a href="{{request.url_for('documentation')}}">Documentation</a>
+        <span
+          id="darkbtn"
+          class="material-symbols-outlined dark_show"
+          data-tooltip="Switch to dark mode"
+          >dark_mode</span
+        >
+        <span
+          id="lightbtn"
+          class="material-symbols-outlined light_hide"
+          title="Switch to light mode"
+          >light_mode</span
+        >
+      </div>
+    </header>
+    <main class="UI-content">
+      <script>
+        const data = JSON.parse(localStorage.getItem("evaluationData"));
+        const main_container = document.querySelector(".UI-content");
+        let total_marks = 0;
+        let loss_marks = 0;
+        let award_marks = 0;
+        console.log("length", Object.keys(data.dataaa).length);
+        no_of_Sheet = Object.keys(data.dataaa).length;
+        let HeadeQ = {};
+
+        for (let j = 1; j <= no_of_Sheet; j++) {
+          const container = document.createElement("div");
+          const container2 = document.createElement("div");
+          container.id = `question-set-on${j}`;
+          container2.id = `model-set-off${j}`;
+
+          container.innerHTML = `<h2> STUDENT SHEET ID NO. ${j}</h2>`;
+
+          console.log(data.dataaa, "data");
+          let total_question = "";
+          total_question = Object.keys(data.dataaa[`Student${j}_Sheet`]);
+          console.log(total_question, "total_question");
+          loss_marks = 0;
+          total_marks = 0;
+          award_marks = 0;
+
+          for (let i = 0;i<total_question.length-1;i++) {
+            console.log(i);
+            sheet_data = data.dataaa[`Student${j}_Sheet`];
+            console.log("sheet", sheet_data);
+            const access = `${total_question[i]}`;
+            total_marks += sheet_data[access]["max_marks"];
+            award_marks += sheet_data[access]["marks"];
+            loss_marks +=sheet_data[access]["max_marks"] - sheet_data[access]["marks"];
+            const card = document.createElement("div");
+            const card2 = document.createElement("div");
+            card.className = "Result-card-off";
+            card.id = `student_q${access}`;
+            card2.className = "Result-card-off";
+            card2.id = `model_q${access}`;
+
+            card.innerHTML = `<p class="flipnote">Flip to See Model ${access} -</p>
+            <h3 class="flipsheet" id="student_q${access}">Flip</h3>
+                             <p id="Questions" ><span class ="label">${access}</span>${sheet_data[access]["model_question"]}</p>
+                            
+                              <p><span class="label">Ans: </span>${sheet_data[access]["student_answer"]}</p>
+                              <p><span class="label">Marks: ${sheet_data[access]["marks"].toFixed(2)}</span><span class="label">Max-marks: ${sheet_data[access]["max_marks"].toFixed(2)}</span>
+                              <p><span class="label loss">Loss Marks: ${(sheet_data[access]["max_marks"] - sheet_data[access]["marks"]).toFixed(2)}</span></p>
+                                `;
+
+            card2.innerHTML = `<h3 class="flipsheet" id="model_q${access}">Flip</h3>
+            <p><span class="label">${access}</span>${sheet_data[access]["model_question"]}
+                              <p><span class="label">Model Ans:</span>${sheet_data[access]["model_answer"]}</p>`;
+
+            if (
+              sheet_data[access]["marks"] === sheet_data[access]["max_marks"]
+            ) {
+              const Fimg = document.createElement("img");
+              Fimg.src =
+                "{{url_for('static',path='icons/priority_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}";
+
+              Fimg.id = "Fimg";
+              const isfullMarks = document.createElement("h3");
+              isfullMarks.innerText = "Full Marks";
+
+              card.append(isfullMarks);
+              card.append(Fimg);
+            } else if (sheet_data[access]["marks"] === 0) {
+              const Limg = document.createElement("img");
+              Limg.id = "Limg";
+              Limg.src =
+                "{{url_for('static',path='icons/close_small_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}";
+              card.append(Limg);
+
+              Limg.style.color = "red";
+            }
+
+            card.className = "Result-card";
+
+            console.log(sheet_data[access]);
+            console.log(sheet_data[access]["model_answer"]);
+            container.append(card);
+
+            container.append(card2);
+
+            if (
+              sheet_data[access]["model_answer"].length === 0 ||
+              sheet_data[access]["model_answer"] === "" ||
+              sheet_data[access]["model_question"].length === 0 ||
+              sheet_data[access]["model_question"] === ""
+            ) {
+              HeadeQ[access] = (sheet_data[access]["model_question"]
+                ? sheet_data[access]["model_question"]
+                : "  Question not in model");
+            }
+          }
+
+          let t_marks = document.createElement("h2");
+          let info_div = document.createElement("div");
+          info_div.id = "marksInfo";
+
+          let a_marks = document.createElement("h2");
+          t_marks.id = "totalMarks";
+          let l_marks = document.createElement("h2");
+          l_marks.id = "lossMarks";
+          a_marks.id = "awardMarks";
+          t_marks.innerHTML = `<h3>Max Marks</h3>
+                            <h3 id=T_MARKS>${total_marks.toFixed(2)}</h3>`;
+          l_marks.innerHTML = `<h3 >Loss Marks</h2>
+                            <h3 id=L_MARKS >${loss_marks.toFixed(2)}</h3>`;
+          a_marks.innerHTML = `<h3>Marks Given </h3>
+                             <h3 id=G_MARKS>${award_marks.toFixed(2)}</h3>`;
+
+          info_div.append(a_marks);
+          info_div.append(t_marks);
+          info_div.append(l_marks);
+          container.append(info_div);
+          main_container.append(container);
+        }
+        {
+          let id = "";
+
+          document.querySelectorAll(`[id^="student_q"]`).forEach((st) => {
+            st.addEventListener("click", (e) => {
+              console.log("doc clicked");
+              id = e.target.id;
+
+              let ResultCard = document.getElementById(id);
+              console.log(ResultCard.id);
+              let idNo = ResultCard.id.match(/\d.*/);
+              console.log(idNo, "idno");
+              let modelCard = document.getElementById(`model_qQ${idNo}`);
+              console.log("modelcard", modelCard);
+
+              console.log("clicked");
+              console.log(e.target.id);
+              ResultCard.style.display = "none";
+              modelCard.className = "Result-card";
+              modelCard.style.display = "flex";
+            });
+          });
+          document.querySelectorAll(`[id^="model_q"]`).forEach((md) => {
+            md.addEventListener("click", (e) => {
+              id = e.target.id;
+              console.log("id", e.target.id, "model");
+              let modelCard = document.getElementById(id);
+              modelCard.style.display = "none";
+              modelCard.className = "Result-card-off";
+              let idNo = modelCard.id.match(/\d.*/);
+              console.log("idddd", idNo);
+              console.log(document.getElementById(`student_qQ${idNo}`));
+              document.getElementById(`student_qQ${idNo}`).style.display =
+                "flex";
+            });
+          });
+        }
+        for (let i in HeadeQ) {
+          console.log(i);
+          console.log(document.querySelectorAll(`#student_q${i}`));
+          const label = document
+            .querySelectorAll(`#student_q${i}`)
+            .forEach((labels) => {
+              console.log(labels);
+
+              labels.querySelectorAll("p").forEach((p) => {
+                labels.innerText = `${i} : ${HeadeQ[i]}`;
+              });
+            });
+          console.log(HeadeQ);
+        }
+      </script>
+      <div id="tooltip" role="tooltip"></div>
+
+      <script src="{{url_for('static',path='script.js')}}"></script>
+    </main>
+    <footer class="footer">
+      <h3>GradeX</h3>
+
+      <span>AI-powered answer evaluation system</span>
+
+      <div class="footer-center">
+        <a href="{{request.url_for('dashboard')}}">Home</a>
+        <a class="scrollBtn" onclick="scrollSection('features')">Features</a>
+        <a href="{{request.url_for('documentation')}}">Docs</a>
+      </div>
+      <br />
+      <div class="footer-copyright">
+        <p>© 2026 GradeX Built By Atharv Gupta</p>
+        <p>All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

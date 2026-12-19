@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="sessiondetailtitle"></title>
+    <link rel="stylesheet" href="{{url_for('static',path='style.css')}}">
+    <!-- <link rel="stylesheet" href="{{url_for('static',path='css/session.css')}}"> -->
+    <link rel="stylesheet" href="{{url_for('static',path='css/model.css')}}">
+</head>
+<body data-session-id="{{session_id}}">
+
+      <div class="analytics-section" id="index-analytics">
+      <h2 title="Analytics">Sessions Analytics</h2>
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <!-- <img class="analytics-logo" src="{{url_for('static', path='icons/indeterminate_question_box_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" alt="" /> -->
+          <h3>Session Name</h3>
+          <span id="session-name">50</span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/robot_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+          <!-- /> -->
+
+          <h3>Session Created At</h3>
+          <span id="session-created-at">24</span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/question_exchange_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+          <!-- /> -->
+          <h3>Session ID</h3>
+          <span id="session-ID">104</span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/cognition_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+          <!-- /> -->
+          <h3>Total Model Papers</h3>
+          <span id="session-model-papers">458</span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{url_for('static', path='icons/stack_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"/> -->
+          <h3>Total Student Evaluated</h3>
+          <span id="session-total-student">Operating System 2 Sem</span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img -->
+            <!-- class="analytics-logo" -->
+            <!-- src="{{ url_for('static', path='icons/checklist_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" -->
+            <!-- alt="" -->
+          <!-- /> -->
+          <h3>Highest Scoring Student</h3>
+          <span id="session-highest-scoring-student">Communication Skill 2 Sem</span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img class="analytics-logo" src="" alt=""> -->
+          <h3>Top Performing Model Paper</h3>                                 
+          <span id="session-top-model-paper"></span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img class="analytics-logo" src="" alt=""> -->
+          <h3>Lowest Performing Model Paper</h3>
+          <span id="session-low-model-paper"></span>
+        </div>
+        <div class="analytics-card">
+          <!-- <img src=""  class="analytics-logo" alt=""> -->
+          <h3>Overall Session Performance</h3>
+          <span id="session-overall-performance"></span>
+        </div>
+      </div>
+      <div class="topModels" id="topModelsModal">
+            <div class="model-content">
+              <button class="closeTopModels">x </button>
+              <h2>Top performing Model Papers</h2>
+              <div id="topModelsList">
+                <article class="topModels-card">
+                  <div class="topModels-card-header">
+                    <h3>Moral Philosphy</h3>  
+                    <span>Created At : 20 july 3030</span>
+                    <a href="#">Open-></a>
+                  </div>
+                  <div class="topModels-meta-card">
+                    <span id="topModels-card-id"><b>ID:40</b>  </span>
+                    <span id="topModels-card-avg">Average Score:90</span>
+                  </div>
+                </article>
+                <article class="topModels-card">
+                  <div class="topModels-card-header">
+                    <h3>Science Philosphy</h3>
+                    <span>Created At : 20 july 3030</span>
+                    <a href="#">Open-></a>
+                  </div>
+                  <div class="topModels-meta-card">
+                    <span id="topModels-card-id"><b>ID:40</b>  </span>
+                    <span id="topModels-card-avg">Average Score:90</span>
+                  </div>
+                </article>
+                <article class="topModels-card">
+                  <div class="topModels-card-header">
+                    <h3>Pyschology</h3>
+                    <span>Created At : 20 july 3030</span>
+                    <a href="#">Open-></a>
+                  </div>
+                  <div class="topModels-meta-card">
+                    <span id="topModels-card-id"><b>ID:40</b>  </span>
+                    <span id="topModels-card-avg">Average Score:90</span>
+                  </div>
+                </article>
+                <article class="topModels-card">
+                  <div class="topModels-card-header">
+                    <h3>Spiritual Philosphy</h3>
+                    <span>Created At : 20 july 3030</span>
+                    <a href="#">Open-></a>
+                  </div>
+                  <div class="topModels-meta-card">
+                    <span id="topModels-card-id"><b>ID:40</b>  </span>
+                    <span id="topModels-card-avg">Average Score:90</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+    </div>
+    <section class="model-page">
+      <div class="model-header">
+        <div>
+          <h1>Model Papers</h1>
+          <p>Review The Results.</p>
+        </div>
+      </div>
+      <div class="model-list">
+        <article class="model-card">
+          <div class="model-card-header">
+            <div><h3>Semester 3</h3><span>Created 20 Nov, 2020</span></div>
+
+          </div>
+          <div class="model-meta">
+            <span>Total student: 40</span>
+            <span>Average Performance: 40%</span>
+          </div>
+          <div class="model-footer">
+            <span>Last evaluated 30 days ago</span>
+            <a href="sessions/{session_id}/models{model_id}">Open Model -></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <script src="{{url_for('static',path='js/session.js')}}"></script>
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GradeX</title>
+    <!-- <link rel="stylesheet" href="{{url_for('static',path='style.css') }}" /> -->
+    <link rel="stylesheet" href="{{request.url_for('static',path='style.css')}}" />
+    <link rel="stylesheet" href="{{request.url_for('static',path='css/session.css')}}" />
+    <link rel="stylesheet" href="{{request.url_for('static',path='css/dashboard.css')}}" />
+    
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    /> 
+      <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Poppins:wght@400;600;700&family=Sora:wght@100..800&display=swap"
+    rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back_ios,arrow_forward_ios,dark_mode,light_mode"
+    />
+  </head>
+
+  <body>  
+    <header class="navbar">
+      <img
+        data-tooltip="GradeX"
+        aria-label="Grade"
+        src="{{url_for('static', path='icons/GRADEX__1_-removebg-preview (2).png')}}"
+        class="logo"
+        alt=""
+      />
+      <div class="tooltip">
+        <h4>GradeX</h4>
+      </div>
+      <div class="nav-right">
+        <a href="{{request.url_for('home')}}">Home</a>
+        <a class="scrollBtn" onclick="scrollSection('index-analytics')"
+          >Analytics</a
+        >
+        <a href="{{request.url_for('documentation')}}">Docs</a>
+        <span
+          id="darkbtn"
+          class="material-symbols-outlined dark_show"
+          data-tooltip="Switch to dark mode"
+          >dark_mode</span
+        >
+        <span
+          id="lightbtn"
+          class="material-symbols-outlined light_hide"
+          title="Switch to light mode"
+          >light_mode</span
+        >
+      </div>
+    </header>
+    <div class="hero-section">
+      <h1 class="header-writing">GradeX</h1>
+      <p>AI-powered system for accurate and fast answer sheet evaluation</p>
+    </div>
+    <div class="analytics-section" id="index-analytics">
+      <h2 title="Analytics">Analytics</h2>
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <img
+            class="analytics-logo"
+            src="{{url_for('static', path='no/indeterminate_question_box_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"
+            alt=""
+          />
+          <h3>Sessions</h3>
+          <span id="session">50</span>
+        </div>
+        <div class="analytics-card">
+          <img
+            class="analytics-logo"
+            src="{{url_for('static', path='no/robot_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"
+            alt=""
+          />
+
+          <h3>Model Papers</h3>
+          <span id="modelpaper">24</span>
+        </div>
+        <div class="analytics-card">
+          <img
+            class="analytics-logo"
+            src="{{url_for('static', path='no/question_exchange_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"
+            alt=""
+          />
+          <h3>Total Student Evaluated</h3>
+          <span id="totalstudentevaluated">104</span>
+        </div>
+        <div class="analytics-card">
+          <img
+            class="analytics-logo"
+            src="{{url_for('static', path='no/cognition_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"
+            alt=""
+          />
+          <h3>Total Evaluation</h3>
+          <span id="totalevaluation">458</span>
+        </div>
+        <div class="analytics-card">
+          <img
+            class="analytics-logo"
+            src="{{url_for('static', path='no/stack_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"/>
+          <h3>Top Performing Session</h3>
+          <span id="topperformingsession">Operating System 2 Sem</span>
+        </div>
+        <div class="analytics-card">
+          <img
+            class="analytics-logo"
+            src="{{ url_for('static', path='no/checklist_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}"
+            alt=""
+          />
+          <h3>Last Session Evaluated</h3>
+          <span id="lastsessionevaluated">Communication Skill 2 Sem</span>
+        </div>
+      </div>
+    </div>
+    
+    <main class="UI-content">
+    <section class="recent-sessions">
+      <div class="session-header"><div><h2>Evaluation Sessions</h2><p>Continue working with recent evaluations.</p>
+      </div>
+      <a href="{{request.url_for('sessions')}}">View all -></a>
+    </div>
+    <div class="session-list">
+ 
+ 
+      <article class="session-card">
+        <div class="session-card-header">
+          <div class="session-card-icon">*</div>
+          <div>
+          <h3>Communication Skill — Semester 3</h3>
+          <span>Created Oct 10, 2025</span>
+          </div>
+          </div>
+          <div class="session-meta">
+            <span>3 Model Papers</span>
+            <span>40 Students</span>
+          </div>
+          <div class="session-footer">
+            <span>Last evaluated 60 days ago</span>
+            <br>
+            <a href="/session/3">Open Session →</a>
+          </div>
+      </article>
+    </div>
+    </section>
+      <div class="input-div">
+        <p id="off-para">*Note: Files should be in .docx</p>
+        <div class="model-div">
+          <label for="MODEL">MODEL PAPER</label>
+          <input
+            id="MODEL-INPUT"
+            name="MODEL"
+            type="file"
+            accept=".docx"
+            required
+          />
+        </div>
+        <button id="submitBtn">SUBMIT</button>
+
+        <div class="student-div">
+          <label for="STUDENT">STUDENT PAPER</label>
+
+          <input
+            name="STUDENT"
+            id="STUDENT-INPUT"
+            draggable="false"
+            type="file"
+            accept=".docx"
+            required
+            multiple
+         />
+        </div>
+      </div>
+      <div id="question-set-off"></div>
+      <button  id="Question-inputbtn-off">SUBMIT</button>
+    </main>
+    <footer class="footer">
+      <h3>GradeX</h3>
+
+      <span>AI-powered answer evaluation system</span>
+
+      <div class="footer-center">
+        <a href="{{request.url_for('home')}}">Home</a>
+        <a class="scrollBtn" onclick="scrollSection('index-analytics')">Analytics</a>
+        <a href="{{request.url_for('documentation')}}">Docs</a>
+      </div>
+      <br />
+      <div class="footer-copyright">
+        <p>© 2026 GradeX Built By Atharv Gupta</p>
+        <p>All rights reserved.</p>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </footer>
+    <div id="tooltip" role="tooltip"></div>
+    
+    <!-- <script src="{{url_for('static', path='script.js')}}"></script> -->
+    <!-- <script src="/UI/script.js"></script> -->
+    <!-- <script src="/UI/js/auth.js"></script> -->
+    <!-- <script src="/UI/js/dashboard.js"></script> -->
+    <script src="{{url_for('static',path='js/dashboard.js')}}"></script>
+    <script src="{{url_for('static',path='js/session.js')}}"></script>
+    <script src="{{url_for('static',path='script.js')}}"></script>
+    
+  </body>
+</html>

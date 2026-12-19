@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Answer evaluation platform</title>
+  <link rel="stylesheet" href="{{url_for('static',path='style.css')}}" />
+  <link rel="stylesheet" href="{{url_for('static',path='css/landing.css')}}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Poppins:wght@400;600;700&family=Sora:wght@100..800&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+<header class="navbar">
+  <img data-tooltip="GradeX" aria-label="Grade" src="{{url_for('static',path='icons/GRADEX__1_-removebg-preview (2).png')}}" class="logo"
+    alt="" />
+  <div class="tooltip">
+    <h4>GradeX</h4>
+  </div>
+  <div class="nav-right">
+    {% if user %}
+      <a href="{{request.url_for('dashboard')}}">Dashboard</a>
+    {%else%}
+      <a href="{{request.url_for('register')}}">Sign Up</a>
+      <a href="{{request.url_for('login')}}">Sign in</a>
+    <!-- <a href="/dashboard">Home</a> -->
+    {%endif%}
+  
+    <a class="scrollBtn" onclick="scrollSection('index-feature')">Features</a>
+    <a href="{{request.url_for('documentation')}}">Docs</a>
+    <span id="darkbtn" class="material-symbols-outlined dark_show" data-tooltip="Switch to dark mode">dark_mode</span>
+    <span id="lightbtn" class="material-symbols-outlined light_hide" title="Switch to light mode">light_mode</span>
+  </div>
+</header>
+<main class="hero">
+  <div class="hero-banner">
+    <div class="hero-text">
+      <!-- <div class="hero-heading-wallpaper">
+              <video autoplay muted loop playsinline>
+                 <source src="/UI/Untitled design (1).mp4"> -->
+      <!-- </video> -->
+      <h1>Smarter Answer Evaluation.</h1>
+
+      <!-- </div> -->
+
+      <h3 class="hero-para">
+        Automate the evaluation of student answer sheets and save time,
+        effort, and expense.
+      </h3>
+      <div class="hero-buttons">
+        <a href="">Get Started</a>
+        <a href="">How It Works</a>
+      </div>
+    </div>
+
+    <img class="heroimg" src="{{url_for('static',path='icons/herographic.png')}}" alt="" />
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <!-- <path d="M0, 100 C100,100 300, 120 500 100 C760, 100 1000, 250 1440, 140 L1440, 420 L0, 420 Z" fill="rgba(255,255,255,0.8)"></path> -->
+
+    <path d="M0, 180 C260,120 500, 80 760 130 C1010, 180 1220, 280 1440, 140 L1440, 420 L0, 420 Z"
+      fill="rgba(255,255,255,0.8)"></path>
+  </svg>
+</main>
+<section class="main-text">
+  <!-- <h1>We Will Help You To Save Your Resources.</h1> -->
+  <h1>Smarter Evaluation, Simplified</h1>
+  
+  <!-- <div class="featured-section">
+            <h2 title="Features">Features</h2>
+            <div class="feature-grid" id="index-feature">
+              <div class="feature-card">
+                  <img
+            class="feature-logo"
+            src="/UI/icons/indeterminate_question_box_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+            alt=""
+          />
+          <h3>Auto Question Detection</h3>
+          <p>Extracts question directly from model paper</p>
+              </div>
+                <div class="feature-card">
+          <img
+            class="feature-logo"
+            src="/UI/icons/robot_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg"
+            alt=""
+          />
+
+          <h3>AI-Based Answer Evaluation</h3>
+          <p>Evaluation answers using semantic understanding.</p>
+        </div>
+            </div>
+
+          </div> -->
+  <section class="features">
+    <p class="feature-header-para">Powerful features working together to give you accurate, fair, and efficient  results.</p>
+    <!-- <h2>Features</h2> -->
+    <div class="feature-stage">
+      <svg class="orbit-system" viewBox="0 0 600 600" aria-hidden="true">
+        <circle cx="300" cy="300" r="120"></circle>
+        <circle cx="300" cy="300" r="180"></circle>
+        <circle cx="300" cy="300" r="240"></circle>
+      </svg>
+      <div class="feature-item feature-item1">
+        <div class="feature-node node-1">
+          <span><img src="{{url_for('static',path='icons/question_exchange_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" alt="" /></span>
+        </div>
+        <div class="connector connector-1"></div>
+        <div class="feature-card card-1">
+          <h3>Auto Question Detection</h3>
+          <p>Extracts questions directly from the model paper.</p>
+        </div>
+      </div>
+      <div class="feature-item feature-item2">
+        <div class="feature-node node-2">
+          <span><img src="{{url_for('static',path='icons/cognition_2_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" alt="" /></span>
+          
+        </div>
+        <div class="connector connector-2"></div>
+        <div class="feature-card card-2">
+          <h3>AI-Based Answer Evaluation.</h3>
+          <p>Marks are awarded by keeping in mind all assumptions, not only correction.</p>
+
+        </div>
+      </div>
+    <div class="feature-item feature-item3">
+      <div class="feature-node node-3"><span><img src="{{url_for('static', path='icons/checklist_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" alt=""></span></div>
+      <div class="connector connector-3"></div>
+      <div class="feature-card card-3">
+        <h3>Question-wise Scoring</h3>
+        <p>GradeX is capable enough to detect size of answer and marks
+            according their size and type.</p>
+      </div>
+    </div>
+    <div class="feature-item feature-item4">
+      <div class="feature-node node-4"><span><img src="{{url_for('static',path='icons/analytics_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" alt=""></span></div>
+      <div class="connector connector-4"></div>
+      <div class="feature-card card-4">
+        <h3>Performance Analytics</h3>
+        <p>GradeX provide analysis of result on the basis of marks of students.</p>
+
+      </div>
+    <div class="feature-item feature-item5">
+      <div class="feature-node node-5"><span><img src="{{url_for('static', path='icons/rule_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg')}}" alt=""></span></div>
+      <div class="connector connector-5"></div>
+      <div class="feature-card card-5">
+        <h3>Misleading Answer Detection</h3>
+        <p>GradeX indentifies misleading, incorrect, contradictory, or unrelated information in answers.</p>
+      </div>
+    </div>
+    </div>
+    <div class="evaluator-core">
+      <div class="evaluator-logo">GradeX</div>
+      <span>AI Evaluator</span>
+    </div>
+  </section>
+  <section class="gradexworkflow">
+    <h1>How it works.</h1>
+    <p>Simple process. Structured evaluation.</p>
+    <div class="workflow-stages">
+      <svg class="workflow-path" preserveAspectRatio="none" viewBox="0 0 1200 450">
+        <path d="M70 200 C 220 200, 240 285, 370 285 C 500 285, 520 165, 650 165 C 780 165, 800 275, 930 275 C 1030 275, 1050 190, 1130 190"></path> </svg>
+        <div class="workflow-item witem-1">
+
+          <div class="workflow-node wnode-1">
+            <span>01</span>
+          </div>
+          <h3>Upload</h3>
+          <div class="workflow-card wcard-1">
+            <!-- <h3>Upload</h3> -->
+            <p>Upload the model paper and student answer sheets.</p>
+          </div>
+        </div>
+        <div class="workflow-item witem-2">
+
+        <div class="workflow-node wnode-2"><span>02</span>
+          
+          
+        </div>
+        <h3>Inputs</h3>
+        <div class="workflow-card wcard-2"><p>GradeX extracts the required questions and answers.</p></div>
+        </div>
+        <div class="workflow-item witem-3">
+
+        <div class="workflow-node wnode-3"><span>03</span> </div>
+        <h3>Parse</h3>
+        <div class="workflow-card wcard-3"><p>Questions, sub-questions and answer sections are structured.</p></div>
+
+        </div>
+        <div class="workflow-item witem-4">
+
+        <div class="workflow-node wnode-4"><span>04</span> 
+        </div>
+        <h3>Scoring</h3>
+        <div class="workflow-card wcard-4"><p>Answers are evaluated using semantic understanding and defined scoring criteria.</p></div>
+        </div>
+        <div class="workflow-item witem-5">
+
+        <div class="workflow-node wnode-5"><span>05</span><h3>Result</h3></div>
+        <div class="workflow-card wcard-5"><p>View question-wise marks, feedback and overall performance.</p></div>
+        </div>
+    </div>
+
+
+  </section>
+  <img src="{{url_for('static', path='ChatGPT Image Aug 12, 2026, 02_16_34 PM-Picsart-BackgroundRemover.png')}}"
+  alt="" />
+</section>
+<footer class="footer">
+      <h3>GradeX</h3>
+
+      <span>AI-powered answer evaluation system</span>
+
+      <div class="footer-center">
+        <a href="{{request.url_for('home')}}">Home</a>
+        <a class="scrollBtn" onclick="scrollSection('index-feature')">Features</a>
+        <a href="{{request.url_for('documentation')}}">Docs</a>
+      </div>
+      <br />
+      <div class="footer-copyright">
+        <p>© 2026 GradeX Built By Atharv Gupta</p>
+        <p>All rights reserved.</p>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </footer>
+    <script src="{{url_for('static',path='script.js')}}"></script>
+    <script src="{{url_for('static',path='js/auth.js')}}"></script>
+
+ </body>
+
+
+</html>

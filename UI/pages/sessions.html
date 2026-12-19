@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sessions</title>
+    <link rel="stylesheet" href="{{url_for('static',path='style.css')}}">
+    <link rel="stylesheet" href="{{url_for('static',path='css/session.css')}}">
+    
+</head>
+<body>
+    <header class="navbar">
+        <img data-tooltip="GradeX" aira-label="Grade" src="/UI/icons/GRADEX__1_-removebg-preview (2).png"  class="logo" alt=""/>
+        <div class="tooltip">
+            <h4>GradeX</h4>
+        </div>
+        <div class="nav-right">
+            <a href="home.html">Home</a>
+            <a href="{{url_for('dashboard')}}">Dashboard</a>
+            <a href="documentation.html">Docs</a>
+            <span id="darkbtn" class="material-symbols-outlined dark_show" data-tooltip="Switch to dark mode">dark_mode</span>
+            <span id="lightbtn" class="material-symbols-outlined light_hide" title="Switch to light mode">light_mode</span>
+
+        </div>
+    </header>
+    <section class="session-page">
+        <div class="session-header">
+
+
+            <div>
+                <h1>Evaluation Sessions</h1>
+                <p>Manage and continue your evaluation workspaces.</p>
+            </div>
+            <button>+ New Session</button>
+        </div>
+        <div class="session-list">
+          
+
+  
+            <article class="session-card">
+                <div class="session-card-header">
+                    <div class="session-card-icon"></div>
+                    <div>
+                        <h3>Computer Archietecture - 3 Semester</h3>
+                        <span>Created Nov 30, 2026</span>
+                    </div>
+                </div>
+                <div class="session-meta">
+                    <span>74 Model Papers</span>
+                    <span>40 Students</span>
+                </div>
+                <div class="session-footer"><span>Last evaluated 40 days ago</span> <br> <a href="">Open Session →</a></div>
+            </article>
+             
+
+        </div>
+
+
+    </section>
+    
+
+<script src="/UI/script.js"></script>
+<script src="{{url_for('static',path='js/session.js')}}"></script>
+</body>
+
+</html>
